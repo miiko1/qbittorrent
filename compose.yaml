@@ -41,9 +41,9 @@ services:
       - WEBUI_PORT=8080
       - TORRENTING_PORT=6881
      
-     volumes:
-       - qbittorrent_data:/config
-       - SynologyNAS:/downloads
+    volumes:
+      - qbittorrent_data:/config
+      - SynologyNAS:/downloads
 
 volumes:
   qbittorrent_data:
