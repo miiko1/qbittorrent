@@ -13,7 +13,7 @@ Deployed as a Docker Compose stack (originally a Dockhand stack on the homelab D
 | `qbittorrent`| `lscr.io/linuxserver/qbittorrent:5.3.1` | Shares gluetun's network (`network_mode: service:gluetun`) |
 
 - Web UI: `http://<host>:${host_port}` (qBittorrent listens on 8080 inside gluetun's network namespace)
-- Volumes: `qbittorrent_data` → `/config`, `qbittorrent_downloads` → `/downloads`
+- Volumes: `qbittorrent_data` → `/config`, `SynologyNAS` (external, NAS-backed) → `/downloads`
 - Logging: JSON file, 10m × 3 rotation (via `x-default-logging` anchor)
 
 ## Configuration

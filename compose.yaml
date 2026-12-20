@@ -43,9 +43,9 @@ services:
      
      volumes:
        - qbittorrent_data:/config
-       - qbittorrent_downloads:/downloads
-      
+       - SynologyNAS:/downloads
 
 volumes:
   qbittorrent_data:
-  qbittorrent_downloads:
+  SynologyNAS:
+    external: true # pre-existing NAS-backed volume on the Docker host
