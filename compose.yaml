@@ -1,0 +1,51 @@
+name: qbittorrent #names the stack
+
+x-default-logging: &default-logging
+  driver: local
+  options:
+    max-size: "10m"
+    max-file: "3"
+    
+services:
+  gluetun:
+    image: qmcgaw/gluetun:latest
+    restart: unless-stopped
+    
+    cap_add:
+      - NET_ADMIN
+    
+    ports:
+      - $host_port:8080
+    
+    environment:
+      - VPN_SERVICE_PROVIDER=$VPN_SERVICE_PROVIDER
+      - VPN_TYPE=wireguard
+      - WIREGUARD_PRIVATE_KEY=$WIREGUARD_PRIVATE_KEY
+      - SERVER_COUNTRIES=$SERVER_COUNTRIES
+      - SERVER_CITIES=$SERVER_CITIES
+      - FIREWALL_OUTBOUND_SUBNETS=$FIREWALL_OUTBOUND_SUBNETS #e.g 192.168.1.0/24
+    devices:
+      - /dev/net/tun:/dev/net/tun
+
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:5.3.1
+    restart: unless-stopped
+    
+    user: root
+    network_mode: service:gluetun
+    
+    environment:
+      - PUID=0
+      - PGID=0
+      - TZ=$TZ #Country/City format
+      - WEBUI_PORT=8080
+      - TORRENTING_PORT=6881
+     
+     volumes:
+       - qbittorrent_data:/config
+       - qbittorrent_downloads:/downloads
+      
+
+volumes:
+  qbittorrent_data:
+  qbittorrent_downloads:
