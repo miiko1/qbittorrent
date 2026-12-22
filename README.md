@@ -179,3 +179,17 @@ docker compose logs -f gluetun qbittorrent
 - **Deploy here**: Dockhand git stack; the 7 env vars live in Dockhand's stack env store
   (materialized as `.env.dockhand` in the stack dir). The old internal stack and bind-mounted
   appdata were migrated to the named volume `qbittorrent_qbittorrent_data` on 2026-12-20.
+
+## Operations
+
+- **Migration history (2026-12-20)**: moved from a Dockhand *internal* stack to this git stack
+  (`miikonet/qbittorrent`). Bind-mounted appdata (`/path/to/qbittorrent/appdata`) was migrated to
+  the named volume `qbittorrent_qbittorrent_data` — all 186 torrents intact. Image pinned from
+  `:latest` to `lscr.io/linuxserver/qbittorrent:5.3.1` (the previously-running version). Full
+  backup of the old state: `/home/<user>/backups/qbittorrent-migration-20261220` on the Docker
+  host.
+- **Containers**: `qbittorrent-qbittorrent-1` + `qbittorrent-gluetun-1` (Dockhand naming).
+- **Upgrades**: `docker compose pull && docker compose up -d`; gluetun is `latest` (review its
+  release notes), qBittorrent is pinned — bump the tag deliberately.
+- **This repo is the public `miikonet/qbittorrent`**; the older `qbittorrent-with-gluetun` repo is
+  a separate, unrelated stack — don't mix configs between them.
